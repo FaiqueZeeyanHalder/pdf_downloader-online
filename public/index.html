@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Drop — Upload &amp; Download PDFs</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">PDF</span>
+        <h1>PDF Drop</h1>
+      </div>
+      <p class="subtitle">Upload any PDF to get a unique ID, or enter an ID to download.</p>
+    </header>
+
+    <!-- Main 2-option selector -->
+    <nav class="mode-switch" role="tablist" aria-label="Main options">
+      <button
+        id="tab-upload"
+        class="mode-btn active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-upload"
+        type="button"
+      >
+        <span class="mode-title">Upload</span>
+        <span class="mode-desc">Send a PDF &amp; get an ID</span>
+      </button>
+      <button
+        id="tab-download"
+        class="mode-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-download"
+        type="button"
+      >
+        <span class="mode-title">Download</span>
+        <span class="mode-desc">Retrieve a PDF by ID</span>
+      </button>
+    </nav>
+
+    <!-- Upload Panel -->
+    <section id="panel-upload" class="card panel" role="tabpanel" aria-labelledby="tab-upload">
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose or drop a PDF file">
+        <input id="file-input" type="file" accept=".pdf,application/pdf" hidden />
+        <div class="drop-icon" aria-hidden="true">&#8679;</div>
+        <p class="drop-title">Drag &amp; drop your PDF here</p>
+        <p class="drop-hint">or <span class="link-text">browse from device</span> (supports large PDFs)</p>
+      </div>
+
+      <div id="selected-file" class="file-pill hidden">
+        <div class="file-meta">
+          <strong id="file-name">document.pdf</strong>
+          <span id="file-size">0 MB</span>
+        </div>
+        <button id="clear-file" class="icon-btn" type="button" title="Remove file">&times;</button>
+      </div>
+
+      <button id="upload-btn" class="primary-btn" type="button" disabled>
+        Upload PDF
+      </button>
+
+      <div id="upload-progress-wrap" class="progress-wrap hidden">
+        <div class="progress-bar">
+          <div id="upload-progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="upload-status" class="status-text">Uploading...</p>
+      </div>
+
+      <div id="upload-error" class="alert error hidden" role="alert"></div>
+
+      <div id="upload-result" class="result-box hidden">
+        <p class="result-label">Your Unique File ID</p>
+        <div class="id-row">
+          <code id="result-id" class="unique-id">--------</code>
+          <button id="copy-id-btn" class="secondary-btn" type="button">Copy ID</button>
+        </div>
+        <div class="result-actions">
+          <button id="copy-link-btn" class="secondary-btn" type="button">Copy Download Link</button>
+          <button id="upload-another-btn" class="ghost-btn" type="button">Upload Another</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Panel -->
+    <section id="panel-download" class="card panel hidden" role="tabpanel" aria-labelledby="tab-download">
+      <form id="download-form" class="download-form">
+        <label for="download-id-input" class="field-label">Enter Unique File ID</label>
+        <div class="input-row">
+          <input
+            id="download-id-input"
+            type="text"
+            placeholder="e.g. A9X4K2M8"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="16"
+            required
+          />
+          <button id="download-btn" class="primary-btn" type="submit">
+            Download PDF
+          </button>
+        </div>
+      </form>
+
+      <div id="download-progress-wrap" class="progress-wrap hidden">
+        <div class="progress-bar">
+          <div id="download-progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="download-status" class="status-text">Preparing download...</p>
+      </div>
+
+      <div id="download-error" class="alert error hidden" role="alert"></div>
+      <div id="download-success" class="alert success hidden" role="status"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
