@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #222222;
+  margin: 0;
+  padding: 40px 16px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 6px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #555555;
+  margin: 0 0 20px 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #dddddd;
+  padding-bottom: 12px;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  background: #f9f9f9;
+  color: #222222;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.tab.active {
+  background: #222222;
+  color: #ffffff;
+  border-color: #222222;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input[type="file"],
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  font-size: 14px;
+  margin-bottom: 14px;
+  background: #ffffff;
+}
+
+button {
+  width: 100%;
+  padding: 11px;
+  background: #0b5ed7;
+  color: #ffffff;
+  border: none;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #094db3;
+}
+
+.note {
+  font-size: 12px;
+  color: #666666;
+  margin: 8px 0 0 0;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #fde8e8;
+  border: 1px solid #f5b7b7;
+  color: #8b1e1e;
+  font-size: 14px;
+}
+
+.result {
+  margin-top: 18px;
+  padding: 14px;
+  background: #eef7ee;
+  border: 1px solid #b8dbb8;
+  font-size: 14px;
+}
+
+.result-id {
+  display: block;
+  font-family: Consolas, monospace;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 8px 0;
+  letter-spacing: 2px;
+}
+
+.result a {
+  color: #0b5ed7;
+}

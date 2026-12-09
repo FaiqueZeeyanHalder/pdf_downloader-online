@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Share</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>PDF Share</h1>
+    <p class="subtitle">Upload a PDF to get a unique ID, or enter an ID to download.</p>
+
+    <div class="tabs">
+      <a href="/?mode=upload" class="tab active">Upload</a>
+      <a href="/?mode=download" class="tab">Download</a>
+    </div>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+      <label for="pdf-file">Select PDF File</label>
+      <input id="pdf-file" name="file" type="file" accept=".pdf,application/pdf" required />
+      <button type="submit">Upload PDF</button>
+    </form>
+  </div>
+</body>
+</html>
